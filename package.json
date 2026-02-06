@@ -1,0 +1,14 @@
+{
+  "name": "combine-pdfs-electron",
+  "version": "1.0.0",
+  "description": "Combine PDFs from first-level subdirectories",
+  "main": "main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "^31.2.0",
+    "pdf-lib": "^1.17.1"
+  }
+}

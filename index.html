@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self';" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Combiner</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f1ea;
+        --ink: #1f1a16;
+        --accent: #0d7f70;
+        --muted: #6d625c;
+        --card: #fffaf0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Iowan Old Style", "Palatino", "Georgia", serif;
+        background: radial-gradient(circle at top left, #fffaf0, #efe6d7 55%, #e2d6c3);
+        color: var(--ink);
+      }
+      header {
+        padding: 28px 32px 8px;
+      }
+      h1 {
+        margin: 0 0 8px 0;
+        font-size: 30px;
+        letter-spacing: 0.3px;
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+      }
+      main {
+        padding: 24px 32px 40px;
+        max-width: 900px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid #e4d7c6;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 12px 35px rgba(33, 23, 13, 0.08);
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      input[type="text"] {
+        flex: 1 1 420px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #d8cab7;
+        font-size: 14px;
+        background: #fffdf9;
+      }
+      button {
+        padding: 10px 14px;
+        border: none;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #fff;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      button.secondary {
+        background: #3c6e64;
+      }
+      button:disabled {
+        background: #b5aaa0;
+        cursor: not-allowed;
+      }
+      ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+      .status {
+        margin-top: 10px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .success {
+        color: #0b6b5f;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Combine PDFs from First-Level Subdirectories</h1>
+      <p>Select a top-level directory. PDFs from each immediate subfolder will be merged into one.</p>
+    </header>
+    <main>
+      <section class="card">
+        <div class="row">
+          <input id="dirInput" type="text" placeholder="Choose a directory..." />
+          <button id="chooseBtn">Choose Directory</button>
+          <button id="scanBtn" class="secondary">Scan</button>
+          <button id="combineBtn" disabled>Combine PDFs</button>
+        </div>
+        <div>
+          <strong>Preview (merge order):</strong>
+          <ul id="preview"></ul>
+        </div>
+        <div id="status" class="status"></div>
+      </section>
+    </main>
+    <script src="renderer.js"></script>
+  </body>
+</html>
